@@ -9,7 +9,6 @@ import HomePage from '../pages/HomePage'
 import AccountHome from '../pages/AccountHome'
 import PengelolaLayout from '../layouts/PengelolaLayout'
 
-import PlaceholderPage from '../pages/pengelola/PlaceholderPage'
 import RouteError from '../components/pengelola/RouteError'
 import { InitialFallback } from '../components/pengelola/SummarySkeleton'
 
@@ -55,7 +54,6 @@ export function createAppRoutes(store) {
         ...['kelola-jadwal', 'kelola-jadwal/tambah', 'kelola-jadwal/:id/edit'].map((path, index) => ({
           path, loader: schedules.loader, action: schedules.action, element: <KelolaJadwalPage form={index > 0} />, errorElement: <RouteError />,
         })),
-        { path: 'kelola-jadwal/pengajuan-penjemputan', loader: loaders.manager, element: <PlaceholderPage title="Pengajuan Penjemputan" />, errorElement: <RouteError /> },
         { path: 'persetujuan-akun', loader: approvals.loader, action: approvals.action, element: <ChairGuard><KelolaAkunPage /></ChairGuard>, errorElement: <RouteError /> },
 
       ] },

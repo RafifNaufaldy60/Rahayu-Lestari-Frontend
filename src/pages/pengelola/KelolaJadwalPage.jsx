@@ -48,7 +48,13 @@ function ScheduleList({ data, readOnly = false }) {
 }
 export default function KelolaJadwalPage({ form = false }) {
   const data = useLoaderData(), location = useLocation()
-  return <div className="schedule-page"><div className="schedule-toolbar"><div className="schedule-info"><img src={info} alt="" /><div><strong>Jadwal layanan nasabah</strong><p>Status ketersediaan tersimpan pada jadwal layanan.</p></div></div>{form ? <Link className="schedule-add" to={scheduleBase}><img src={close} alt="" />Tutup</Link> : <><Link className="dashboard-button" to={`${scheduleBase}/pengajuan-penjemputan`}>Pengajuan penjemputan</Link><Link className="schedule-add" to={`${scheduleBase}/tambah`}><img src={plus} alt="" />Tambah jadwal</Link></>}</div>
+  return <div className="schedule-page">
+    <div className="schedule-toolbar">
+      <div className="schedule-info"><img src={info} alt="" /><div><strong>Jadwal layanan nasabah</strong><p>Status ketersediaan tersimpan pada jadwal layanan.</p></div></div>
+      {form
+        ? <Link className="schedule-add" to={scheduleBase}><img src={close} alt="" />Tutup</Link>
+        : <Link className="schedule-add" to={`${scheduleBase}/tambah`}><img src={plus} alt="" />Tambah jadwal</Link>}
+    </div>
     {location.state?.scheduleSuccess && <p className="schedule-message" role="status">Jadwal berhasil disimpan.</p>}
     {form && <ScheduleForm key={data.detail?.id || 'new'} data={data} />}
     <ScheduleList data={data} readOnly={form} />

@@ -37,6 +37,8 @@ const fill = () => {
 describe('Kelola Jadwal', () => {
   it.each([true, false])('allows both managers and keeps chair navigation: %s', async is_ketua => {
     const { router } = mount({ user: { ...manager, is_ketua } }); await ready()
+    expect(screen.queryByText(/^Pengajuan penjemputan$/i)).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Tambah jadwal' })).toHaveAttribute('href', `${scheduleBase}/tambah`)
     expect(screen.getByRole('switch')).toHaveAttribute('aria-checked', 'true')
     expect(!!screen.queryByRole('link', { name: 'Kelola Akun Pengelola' })).toBe(is_ketua)
     for (const path of [`${scheduleBase}/tambah`, `${scheduleBase}/${row.id}/edit`]) {
@@ -153,10 +155,6 @@ describe('Kelola Jadwal', () => {
     await waitFor(() => expect(router.state.location.search).toContain('dari='))
     expect(request.mock.calls.at(-1)[0].url).toContain('page=1')
     expect(request.mock.calls.at(-1)[0].url).toContain('sampai=')
-  })
-  it('pickup link explains that the page is not yet available', async () => {
-    mount(); await ready(); fireEvent.click(screen.getByRole('link', { name: 'Pengajuan penjemputan' }))
-    await screen.findByText('Halaman ini sedang dalam pengembangan.')
   })
   it('waits for edit detail instead of showing an empty form', async () => {
     const pending = deferred()
