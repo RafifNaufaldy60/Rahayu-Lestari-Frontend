@@ -314,7 +314,7 @@ export default function CatatanSetoranPage() {
             <label htmlFor="deposit-date">Tanggal setoran</label>
             <input id="deposit-date" type="date" disabled={lines.length>0} max={todayJakarta()} value={date} onChange={event => setDate(event.target.value)} />{fieldErrors.date && <p className="field-error" role="alert">{fieldErrors.date}</p>}
             {lines.map(line=><div key={line.id}>{line.nama} · {formatWeight(line.milli)} kg · {rupiah(previewTotal(line.milli,line.price))} <button type="button" onClick={()=>{setLines(old=>old.filter(x=>x.id!==line.id));setPaid(false)}}>Hapus rincian</button></div>)}
-            <button type="button" disabled={!typeId || !milli || !price} onClick={appendLine}>Tambah rincian penimbangan</button>
+            <button className="deposit-add-line" type="button" disabled={!typeId || !milli || !price} onClick={appendLine}>Tambah rincian penimbangan</button>
           </div>
         </section>
         <section className="deposit-card">
